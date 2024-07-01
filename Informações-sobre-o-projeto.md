@@ -112,3 +112,86 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 3. Rode a aplicação com `go run main.go`.
 4. Acesse a aplicação em `http://localhost:5000/swagger` ou utilize softwares como Postman para envio de requisições para a API.
 
+
+## Exemplo de requisição
+
+{
+  Guia de Instruções:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Para [Tarefa A: Obtenção de Todos os Usuários Cadastrados] faça:
+  Passo 1: Criação de um usuário
+    - Endpoint: `/users`
+    - Método: POST
+    - Corpo da Requisição:
+      ```json
+      {
+        "name": "Nome do Usuário",
+        "email": "usuario@example.com",
+        "password": "senha123"
+      }
+      ```
+    - Envie a requisição e aguarde a confirmação de criação do usuário.
+
+  Passo 2: Fazer login com email e senha do usuário
+    - Endpoint: `/login`
+    - Método: POST
+    - Corpo da Requisição:
+      ```json
+      {
+        "email": "usuario@example.com",
+        "password": "senha123"
+      }
+      ```
+    - Envie a requisição e aguarde a resposta contendo o token de autenticação.
+
+  Passo 3: Utilizar o token no campo de autorização para verificação do usuário
+    - Copie o token recebido na resposta do login.
+    - Nos próximos endpoints que requerem autenticação, adicione o token no header da requisição:
+      ```
+      Authorization: Bearer <seu_token_aqui>
+      ```
+
+  Passo 4: Acessar o endpoint para obter todos os usuários
+    - Endpoint: `/user`
+    - Método: GET
+    - Adicione o header de autorização com o token:
+      ```
+      Authorization: Bearer <seu_token_aqui>
+      ```
+    - Envie a requisição e aguarde a resposta contendo a lista de todos os usuários cadastrados.
+
+  >>> Se houver diferentes maneiras de realizar a Tarefa A, descreva cada uma delas.
+  >>> E se em certos contextos, uma alternativa for melhor que outra, informe e explique.
+
+  Exceções ou potenciais problemas:
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  Se [Condição Prevista C1: o usuário não for criado]
+     {
+     Então faça: Verifique se todos os campos obrigatórios foram preenchidos corretamente e tente novamente. Verifique também se o email já não está cadastrado.
+     ou
+     É porque: O email já pode estar em uso ou os dados fornecidos estão incorretos.
+     } 
+  
+  Se [Condição Prevista C2: as credenciais de login estiverem incorretas]
+     {
+     Então faça: Verifique se o email e a senha fornecidos estão corretos. Tente novamente.
+     ou
+     É porque: As credenciais fornecidas não correspondem a um usuário registrado.
+     }
+
+  Se [Condição Prevista C3: o token de autenticação for inválido ou expirar]
+     {
+     Então faça: Faça login novamente para obter um novo token de autenticação.
+     ou
+     É porque: O token pode ter expirado ou sido invalidado.
+     }
+
+  Se [Condição Prevista C4: a requisição para obter todos os usuários falhar]
+     {
+     Então faça: Verifique se o token de autenticação está correto e válido. Verifique também se você possui permissões adequadas para acessar este endpoint.
+     ou
+     É porque: O token pode estar inválido ou você pode não ter permissões suficientes para acessar este recurso.
+     }
+}
+
+>>> Repita a estrutura do Guia acima para cada tarefa e função básica.
