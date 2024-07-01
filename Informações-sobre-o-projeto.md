@@ -115,8 +115,8 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 
 ## Exemplo de requisição
 
-{
-  [Tarefa A: Obtenção de Todos os Usuários Cadastrados] faça:
+
+Tarefa A: Obtenção de Todos os Usuários Cadastrados:
   Passo 1: Criação de um usuário
     - Endpoint: `/users`
     - Método: POST
@@ -190,6 +190,8 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
      ou
      É porque: O token pode estar inválido ou você pode não ter permissões suficientes para acessar este recurso.
      }
-}
 
 >>> Repita a estrutura do Guia acima para cada tarefa e função básica.
+
+OBS: O usuário precisa estar autenticado para fazer as requisições, portanto verifique se o token é válido e se o usuário está autenticado.
+
