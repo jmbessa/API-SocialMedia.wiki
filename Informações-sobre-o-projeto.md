@@ -55,25 +55,60 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 3. **Curtir Publicações**: 
    - Permitir que um usuário curta publicações de outros usuários.
 
-### Descrição de Arquitetura
-- Arquitetura baseada em MVC (Model-View-Controller).
-- Utilização de repositórios para acesso a dados.
-- Middleware para autenticação e segurança.
+## Especificação de Requisitos Não-Funcionais
 
-### Modelo Funcional
-- Modelos para usuários e publicações.
-- Controladores para gerenciar as rotas e lógica de negócio.
-- Repositórios para interagir com o banco de dados.
+### Desempenho
+1. **Tempo de Resposta**: 
+   - As operações de busca e CRUD devem ter um tempo de resposta inferior a 2 segundos para a maioria das consultas.
+2. **Escalabilidade**: 
+   - A aplicação deve suportar um grande número de usuários simultâneos sem degradação significativa do desempenho.
 
-### Sobre o Código
-- Código escrito em [linguagem utilizada].
-- Comentários em linha para explicar funcionalidades críticas.
-- Utilização de diretivas de compilação onde necessário.
+### Segurança
+1. **Proteção de Dados**:
+   - Todas as informações sensíveis, como senhas, devem ser armazenadas de forma segura utilizando hashing e salting.
+2. **Autenticação e Autorização**: 
+   - Implementar autenticação robusta utilizando tokens JWT.
+   - Garantir que apenas usuários autenticados possam acessar determinadas rotas e funcionalidades.
+
+### Usabilidade
+1. **Interface Intuitiva**: 
+   - A API deve ter uma documentação clara e endpoints intuitivos para facilitar o uso por desenvolvedores.
+2. **Mensagens de Erro**: 
+   - Fornecer mensagens de erro claras e úteis para facilitar a correção de problemas por parte dos usuários.
+
+### Manutenibilidade
+1. **Código Modular**: 
+   - O código deve ser escrito de forma modular, com separação clara entre diferentes camadas (ex.: controladores, modelos, repositórios).
+2. **Comentários e Documentação**: 
+   - Incluir comentários explicativos no código e manter uma documentação atualizada para facilitar futuras manutenções e desenvolvimentos.
+
+### Compatibilidade
+1. **Suporte a Diferentes Ambientes**: 
+   - A aplicação deve ser compatível com os principais navegadores e sistemas operacionais.
+2. **Integração com Banco de Dados**: 
+   - Garantir que a aplicação possa se integrar facilmente com os bancos de dados mais comuns (ex.: PostgreSQL, MySQL).
+
+## Descrição de Arquitetura
+
+### Arquitetura da Aplicação
+- **Estrutura de API Rest**: A aplicação é construída seguindo os princípios da arquitetura REST, com endpoints bem definidos para as operações de CRUD e interações de usuário.
+- **Banco de Dados**: Utiliza MySQL como sistema de gerenciamento de banco de dados relacional para armazenar informações de usuários e publicações.
+
+### Componentes Principais
+1. **Modelos**: Representam as entidades principais (Usuários, Publicações) e suas relações no banco de dados.
+2. **Controladores**: Gerenciam a lógica de negócio e manipulam as requisições HTTP.
+3. **Repositórios**: Interagem diretamente com o banco de dados para realizar operações de CRUD.
+4. **Middleware**: Inclui autenticação, autorização e outras funções intermediárias para processamento de requisições.
+5. **Rotas**: Definem os endpoints da API e mapeiam as requisições para os controladores correspondentes.
+6. **Configuração**: Gerencia as configurações da aplicação, incluindo parâmetros de conexão com o banco de dados e configurações de segurança.
+
+### Tecnologias Utilizadas
+- **Linguagem de Programação**: Golang
+- **Banco de Dados**: MySQL
 
 ### Instruções de Instalação e Uso
 1. Clone o repositório.
-2. Instale as dependências com `npm install` (ou o gerenciador de pacotes equivalente).
-3. Configure o banco de dados no arquivo de configuração.
-4. Rode a aplicação com `npm start`.
-5. Acesse a aplicação em `http://localhost:3000`.
+2. Configure o banco de dados e armazene as informações no arquivo de configuração.
+3. Rode a aplicação com `go run main.go`.
+4. Acesse a aplicação em `http://localhost:5000/swagger` ou utilize softwares como Postman para envio de requisições para a API.
 
