@@ -28,9 +28,32 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 
 ## Documentação Técnica do Projeto
 
-### Especificação de Requisitos Funcionais e Não-Funcionais
-- Funcionais: CRUD de usuários e publicações, seguir e deixar de seguir usuários, curtir publicações.
-- Não-Funcionais: Respostas rápidas para buscas, segurança nos dados de usuários, escalabilidade.
+### Especificação de Requisitos Funcionais
+
+### Funcionalidades de Usuários
+1. **Registro de Usuário**: 
+   - Permitir que novos usuários se cadastrem na aplicação fornecendo nome, email e senha.
+2. **Autenticação de Usuário**: 
+   - Permitir que usuários registrados façam login com email e senha.
+   - Gerar e validar tokens de autenticação para sessões de usuário.
+3. **CRUD de Usuários**: 
+   - Permitir a criação, leitura, atualização e exclusão de perfis de usuário.
+4. **Seguir e Deixar de Seguir Usuários**: 
+   - Permitir que um usuário siga e deixe de seguir outros usuários.
+5. **Busca de Usuários Seguidos**: 
+   - Permitir que um usuário visualize a lista de usuários que está seguindo.
+6. **Busca de Seguidores**: 
+   - Permitir que um usuário visualize a lista de seus seguidores.
+7. **Atualização de Senha**: 
+   - Permitir que usuários atualizem suas senhas.
+
+### Funcionalidades de Publicações
+1. **CRUD de Publicações**: 
+   - Permitir a criação, leitura, atualização e exclusão de publicações de texto.
+2. **Busca de Publicações**: 
+   - Permitir que um usuário busque publicações feitas pelos usuários que está seguindo.
+3. **Curtir Publicações**: 
+   - Permitir que um usuário curta publicações de outros usuários.
 
 ### Descrição de Arquitetura
 - Arquitetura baseada em MVC (Model-View-Controller).
