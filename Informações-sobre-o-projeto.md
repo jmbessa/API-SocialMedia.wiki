@@ -116,9 +116,7 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 ## Exemplo de requisição
 
 {
-  Guia de Instruções:
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  Para [Tarefa A: Obtenção de Todos os Usuários Cadastrados] faça:
+  [Tarefa A: Obtenção de Todos os Usuários Cadastrados] faça:
   Passo 1: Criação de um usuário
     - Endpoint: `/users`
     - Método: POST
