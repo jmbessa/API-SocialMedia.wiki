@@ -116,8 +116,8 @@ Pedro quer usar a API-SocialMedia em um ambiente de produção seguro. No entant
 ## Exemplo de requisição
 
 
-Tarefa A: Obtenção de Todos os Usuários Cadastrados:
-  Passo 1: Criação de um usuário
+### Tarefa A: Obtenção de Todos os Usuários Cadastrados:
+**Passo 1: Criação de um usuário**
     - Endpoint: `/users`
     - Método: POST
     - Corpo da Requisição:
@@ -130,7 +130,7 @@ Tarefa A: Obtenção de Todos os Usuários Cadastrados:
       ```
     - Envie a requisição e aguarde a confirmação de criação do usuário.
 
-  Passo 2: Fazer login com email e senha do usuário
+  **Passo 2: Fazer login com email e senha do usuário**
     - Endpoint: `/login`
     - Método: POST
     - Corpo da Requisição:
@@ -142,14 +142,14 @@ Tarefa A: Obtenção de Todos os Usuários Cadastrados:
       ```
     - Envie a requisição e aguarde a resposta contendo o token de autenticação.
 
-  Passo 3: Utilizar o token no campo de autorização para verificação do usuário
+  **Passo 3: Utilizar o token no campo de autorização para verificação do usuário**
     - Copie o token recebido na resposta do login.
     - Nos próximos endpoints que requerem autenticação, adicione o token no header da requisição:
       ```
       Authorization: Bearer <seu_token_aqui>
       ```
 
-  Passo 4: Acessar o endpoint para obter todos os usuários
+  **Passo 4: Acessar o endpoint para obter todos os usuários**
     - Endpoint: `/user`
     - Método: GET
     - Adicione o header de autorização com o token:
@@ -157,9 +157,6 @@ Tarefa A: Obtenção de Todos os Usuários Cadastrados:
       Authorization: Bearer <seu_token_aqui>
       ```
     - Envie a requisição e aguarde a resposta contendo a lista de todos os usuários cadastrados.
-
-  >>> Se houver diferentes maneiras de realizar a Tarefa A, descreva cada uma delas.
-  >>> E se em certos contextos, uma alternativa for melhor que outra, informe e explique.
 
   Exceções ou potenciais problemas:
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
